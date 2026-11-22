@@ -28,19 +28,19 @@ public class MissaoController {
 
     //Read
     @GetMapping("/listar/{id}")
-    public MissaoModel listarMissoesID(@PathVariable Long id){
-        return missaoService.listarMissoesID(id);
+    public MissaoModel listarMissoesPorID(@PathVariable Long id){
+        return missaoService.listarMissoesPorID(id);
     }
 
     //Update
     @PutMapping("/alterar")
-    public String alterarMissoesPorId(){
+    public String alterarMissoesPorID(){
         return "Missao alterada com sucesso";
     }
 
     //Delete
-    @DeleteMapping("/deletar")
-    public String deletarMissoesPorId(){
-        return "Missao deletada com sucesso";
+    @DeleteMapping("/deletar/{id}")
+    public void deletarMissaoPorID(@PathVariable Long id){
+        missaoService.deletarMissaoPorID(id);
     }
 }

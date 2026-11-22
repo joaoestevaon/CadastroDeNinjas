@@ -18,12 +18,16 @@ public class MissaoService {
         return missaoRepository.findAll();
     }
 
-    public MissaoModel listarMissoesID(Long id){
+    public MissaoModel listarMissoesPorID(Long id){
         Optional<MissaoModel> missoesPorId = missaoRepository.findById(id);
         return missoesPorId.orElse(null);
     }
 
     public MissaoModel criarMissao(MissaoModel missao){
         return missaoRepository.save(missao);
+    }
+
+    public void deletarMissaoPorID(Long id){
+        missaoRepository.deleteById(id);
     }
 }
