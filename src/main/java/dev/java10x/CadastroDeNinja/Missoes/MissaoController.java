@@ -3,16 +3,15 @@ package dev.java10x.CadastroDeNinja.Missoes;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("missoes")
-public class MissoesController {
+public class MissaoController {
 
-    MissoesService missoesService;
+    MissaoService missaoService;
 
-    public MissoesController(MissoesService missoesService) {
-        this.missoesService = missoesService;
+    public MissaoController(MissaoService missaoService) {
+        this.missaoService = missaoService;
     }
 
     //Create
@@ -23,14 +22,14 @@ public class MissoesController {
 
     //Read
     @GetMapping("/listar")
-    public List<MissoesModel> listarMissoes(){
-        return missoesService.listarMissoes();
+    public List<MissaoModel> listarMissoes(){
+        return missaoService.listarMissoes();
     }
 
     //Read
     @GetMapping("/listar/{id}")
-    public MissoesModel listarMissoesID(@PathVariable Long id){
-        return missoesService.listarMissoesID(id);
+    public MissaoModel listarMissoesID(@PathVariable Long id){
+        return missaoService.listarMissoesID(id);
     }
 
     //Update

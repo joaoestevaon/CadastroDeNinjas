@@ -1,6 +1,6 @@
 package dev.java10x.CadastroDeNinja.Ninjas;
 
-import dev.java10x.CadastroDeNinja.Missoes.MissoesModel;
+import dev.java10x.CadastroDeNinja.Missoes.MissaoModel;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -32,7 +32,7 @@ public class NinjaModel {
     // @ManyToOne um ninja tem uma unica missao
     @ManyToOne
     @JoinColumn(name = "missoes_id") // Foreing Key ou chave estrangeira
-    private MissoesModel missoes;
+    private MissaoModel missoes;
 
 }
 

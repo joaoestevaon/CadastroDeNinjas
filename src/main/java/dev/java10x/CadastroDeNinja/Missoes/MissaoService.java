@@ -6,20 +6,24 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class MissoesService {
+public class MissaoService {
 
-    private MissoesRepository missoesRepository;
+    private MissaoRepository missaoRepository;
 
-    public MissoesService(MissoesRepository missoesRepository) {
-        this.missoesRepository = missoesRepository;
+    public MissaoService(MissaoRepository missaoRepository) {
+        this.missaoRepository = missaoRepository;
     }
 
-    public List<MissoesModel> listarMissoes(){
-        return missoesRepository.findAll();
+    public List<MissaoModel> listarMissoes(){
+        return missaoRepository.findAll();
     }
 
-    public MissoesModel listarMissoesID(Long id){
-        Optional<MissoesModel> missoesPorId = missoesRepository.findById(id);
+    public MissaoModel listarMissoesID(Long id){
+        Optional<MissaoModel> missoesPorId = missaoRepository.findById(id);
         return missoesPorId.orElse(null);
+    }
+
+    public MissaoModel criarMissao(MissaoModel missao){
+        return missaoRepository.save(missao);
     }
 }
