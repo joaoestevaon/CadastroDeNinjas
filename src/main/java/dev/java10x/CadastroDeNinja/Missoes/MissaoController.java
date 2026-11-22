@@ -16,8 +16,8 @@ public class MissaoController {
 
     //Create
     @PostMapping("/criar")
-    public String criarMissoes(){
-        return "Criando missoes";
+    public MissaoModel criarMissoes(@RequestBody MissaoModel missao){
+        return missaoService.criarMissao(missao);
     }
 
     //Read
