@@ -1,6 +1,5 @@
 package dev.java10x.CadastroDeNinja.Ninjas;
 
-import dev.java10x.CadastroDeNinja.Missoes.MissoesModel;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,6 +28,11 @@ public class NinjaService {
     //Criar um novo ninja
     public NinjaModel criarNinja(NinjaModel ninja){
         return ninjaRespository.save(ninja);
+    }
+
+    //Deletar o ninja
+    public void deletarNinjaId(Long id){
+        ninjaRespository.deleteById(id);
     }
 
 }
