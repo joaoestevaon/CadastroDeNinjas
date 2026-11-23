@@ -18,7 +18,7 @@ public class MissaoService {
         return missaoRepository.findAll();
     }
 
-    public MissaoModel listarMissoesPorID(Long id){
+    public MissaoModel listarMissoesPorId(Long id){
         Optional<MissaoModel> missoesPorId = missaoRepository.findById(id);
         return missoesPorId.orElse(null);
     }
@@ -27,7 +27,7 @@ public class MissaoService {
         return missaoRepository.save(missao);
     }
 
-    public void deletarMissaoPorID(Long id){
+    public void deletarMissaoPorId(Long id){
         missaoRepository.deleteById(id);
     }
 }
